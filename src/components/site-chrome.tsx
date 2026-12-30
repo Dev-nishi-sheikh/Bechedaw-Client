@@ -10,6 +10,7 @@ type Account = { name: string; role: "user" | "seller" | "admin"; image?: string
 export function SiteHeader() {
   const [account, setAccount] = useState<Account | null>(null);
   const [open, setOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   useEffect(() => {
     let active = true;
     fetch(`${api}/profile`, { credentials: "include" })
@@ -30,13 +31,13 @@ export function SiteHeader() {
     <nav className="nav-links">{links}</nav>
     <div className="nav-actions">
       <Link className="nav-sell" href={account?.role === "seller" ? "/dashboard/seller/listings/create" : "/become-seller"}>Start selling <ArrowUpRight size={15}/></Link>
-      {account ? <Link className="nav-login nav-account" href={dashboard} aria-label={`Open ${account.name}'s dashboard`}>
+      {account ? <div className="nav-account-wrap"><button className="nav-login nav-account" type="button" aria-expanded={accountOpen} onClick={() => setAccountOpen(!accountOpen)}>
         <span className="nav-avatar" style={account.image ? { backgroundImage: `url("${account.image}")`, color: "transparent" } : undefined}>{account.name.slice(0,1).toUpperCase()}</span>
         <span>{account.name.split(" ")[0]}</span>
-      </Link> : <><Link className="nav-login" href="/login">Log in</Link><Link className="nav-login" href="/register">Register</Link></>}
+      </button>{accountOpen&&<div className="nav-profile-menu"><Link href={dashboard} onClick={()=>setAccountOpen(false)}>Dashboard</Link>{account.role==="seller"&&<Link href="/dashboard/seller/listings" onClick={()=>setAccountOpen(false)}>My listings</Link>}<Link href={account.role==="seller"?"/dashboard/seller/purchases":`/dashboard/${account.role}/orders`} onClick={()=>setAccountOpen(false)}>My orders</Link><Link href={`/dashboard/${account.role}/profile`} onClick={()=>setAccountOpen(false)}>Profile settings</Link><button type="button" onClick={async()=>{await fetch(`${api}/auth/sign-out`,{method:"POST",credentials:"include"}).catch(()=>undefined);setAccount(null);setAccountOpen(false)}}>Log out</button></div>}</div> : <><Link className="nav-login" href="/login">Log in</Link><Link className="nav-login" href="/register">Register</Link></>}
     </div>
     <button className="mobile-menu" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
-    {open && <nav className="mobile-nav">{links}<Link href={dashboard} onClick={() => setOpen(false)}>{account ? "Dashboard" : "Log in / Register"}</Link><Link href="/become-seller" onClick={() => setOpen(false)}>Start selling</Link></nav>}
+    {open && <nav className="mobile-nav">{links}<Link href={dashboard} onClick={() => setOpen(false)}>{account ? "Dashboard" : "Log in / Register"}</Link>{account&&<><Link href={account.role==="seller"?"/dashboard/seller/purchases":`/dashboard/${account.role}/orders`} onClick={()=>setOpen(false)}>My orders</Link><Link href={`/dashboard/${account.role}/profile`} onClick={()=>setOpen(false)}>Profile settings</Link>{account.role==="seller"&&<Link href="/dashboard/seller/listings" onClick={()=>setOpen(false)}>My listings</Link>}<button type="button" onClick={async()=>{await fetch(`${api}/auth/sign-out`,{method:"POST",credentials:"include"}).catch(()=>undefined);setAccount(null);setOpen(false)}}>Log out</button></>}<Link href="/become-seller" onClick={() => setOpen(false)}>Start selling</Link></nav>}
   </header>;
 }
 
