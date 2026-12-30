@@ -1,20 +1,41 @@
 # Bechedaw Client
 
-Responsive marketplace frontend built with Next.js App Router, TypeScript, and React.
+Next.js App Router frontend for Bechedaw.com, the community marketplace for pre-owned goods in Bangladesh.
 
-## Local development
+## Live URL
 
-1. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_URL` (defaults to the local API).
-2. Run `npm install` and `npm run dev`.
-3. Open `http://localhost:3000`.
+https://bechedaw-client-ten-swart.vercel.app
 
-The client includes browse/search, listing details and checkout initiation, registration/login, seller applications, and role dashboards for buyers, sellers, and admins. Buyer dashboards include orders, payment history, reviews, wishlist, and profile. Admin dashboards include user role/ban controls and listing/seller moderation. Dashboards use the API as their data source. Listing and profile images plus seller documents upload through the API; seller documents are private. Payment callbacks and payment verification are handled by the API.
+The client calls the API using `NEXT_PUBLIC_API_URL`. Set it in Vercel to `https://bechedaw-api-70a6.onrender.com/api` (and in `.env.local` for local development). No MongoDB URI, auth secret, Gemini key, Cloudinary secret, or SSLCommerz secret belongs in this project.
 
-## Scripts
+## Features
 
-- `npm run dev` — local development
-- `npm run lint` — ESLint
-- `npx tsc --noEmit` — TypeScript check
-- `npm run build` — production build
+- Responsive home page, browse and category pages, listing details, About, Contact, guidelines, account forms, and custom not-found page.
+- Shared responsive navigation with role-aware dashboard link and a mobile menu.
+- Backend-driven search for text, category, location, condition, min/max price, sort, and pagination.
+- Buyer, approved seller, and admin dashboards with loading/empty/error states and data visualizations.
+- Seller application and private document upload, listing image upload, order workflow, review, wishlist, and payment history screens.
+- Bechedaw Assistant chat UI.
 
-The API and Render/Vercel deployment preparation are documented in `../server/README.md`. Live payments and uploads require server-side SSLCommerz and Cloudinary credentials.
+## Development
+
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Set `NEXT_PUBLIC_API_URL=http://localhost:4000/api` in `.env.local` when using the local API.
+
+## Checks
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Packages
+
+Runtime: `next`, `react`, `react-dom`, `framer-motion`, `lucide-react`.
+Development: `typescript`, `eslint`, `eslint-config-next`, `tailwindcss`, `@tailwindcss/turbopack`, and React/Node type packages.
