@@ -14,7 +14,7 @@ The client calls the API using `NEXT_PUBLIC_API_URL`. Set it in Vercel to `https
 - Shared responsive navigation with role-aware dashboard link and a mobile menu.
 - Backend-driven search for text, category, location, condition, min/max price, sort, and pagination.
 - Buyer, approved seller, and admin dashboards with loading/empty/error states and data visualizations.
-- Seller application and private document upload, listing image upload, order workflow, review, wishlist, and payment history screens.
+- Seller application and private document upload, listing image upload, order workflow, review, save-for-later wishlist actions, and payment history screens.
 - Bechedaw Assistant chat UI.
 
 ## Development
